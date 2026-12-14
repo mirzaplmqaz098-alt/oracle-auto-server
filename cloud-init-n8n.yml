@@ -1,0 +1,9 @@
+#cloud-config
+# First-boot setup for Ubuntu 24.04 ARM64. n8n stays localhost-only (no public 5678).
+package_update: true
+packages:
+  - docker.io
+runcmd:
+  - [bash, -lc, 'systemctl enable --now docker']
+  - [bash, -lc, 'docker volume create mmec_n8n_data']
+  - [bash, -lc, 'docker run -d --name mmec-n8n --restart unless-stopped -p 127.0.0.1:5678:5678 -e TZ=Asia/Karachi -e GENERIC_TIMEZONE=Asia/Karachi -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v mmec_n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n:latest']
