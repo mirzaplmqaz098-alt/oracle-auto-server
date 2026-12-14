@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     # Every 20 minutes (UTC). GitHub may delay or skip scheduled runs.
-    - cron: '13,33,53 * * * *'
+    - cron: '3,13,23,33,43,53 * * * *'
 
 permissions:
   contents: read
